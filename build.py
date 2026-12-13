@@ -87,9 +87,7 @@ def main():
             impression=text(col(r, 'N° d’impression')), depotLegal=text(col(r, 'Dépôt légal')),
             prix=col(r, 'Prix annonce conseil'),
             marche=dict(min=col(r, 'Prix min'), moy=col(r, 'Prix moyen'), max=col(r, 'Prix max'), offres=col(r, 'Nb offres')),
-            colis=dict(dimensions=text(col(r, 'Dimensions colis (cm)')), poids=col(r, 'Poids colis (kg)'),
-                       france=text(col(r, 'Mondial Relay France')), europe=text(col(r, 'Mondial Relay Europe')),
-                       monde=text(col(r, 'Mondial Relay Monde'))),
+            colis=dict(dimensions=text(col(r, 'Dimensions colis (cm)')), poids=col(r, 'Poids colis (kg)')),
             images=imgs))
         if not imgs:
             print('⚠ aucune photo :', num, auteur, titre, tome)

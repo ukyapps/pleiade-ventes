@@ -148,9 +148,6 @@
         <section class="section"><h2>Livraison</h2><div class="list">
           ${ligne('Dimensions du colis', v.colis.dimensions && `${v.colis.dimensions} cm`)}
           ${ligne('Poids', v.colis.poids && `${String(v.colis.poids).replace('.', ',')} kg`)}
-          ${ligne('Mondial Relay France', v.colis.france)}
-          ${ligne('Mondial Relay Europe', v.colis.europe)}
-          ${ligne('Reste du monde', v.colis.monde === 'Non desservi' ? 'Sur demande (Colissimo)' : v.colis.monde)}
         </div><p class="foot">Expédition sous 48 h, emballage renforcé. Envoi groupé possible pour plusieurs volumes.</p></section>
 
         <section class="section"><h2>Description</h2><div class="prose">${descriptionHtml(v)}</div></section>

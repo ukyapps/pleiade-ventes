@@ -23,10 +23,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 13",
-   "poids": 1.7,
-   "france": "7,99 €",
-   "europe": "8,30 € (BE/LU/NL) – 10,60 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 1.7
   },
   "images": [
    {
@@ -70,10 +67,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 13",
-   "poids": 1.7,
-   "france": "7,99 €",
-   "europe": "8,30 € (BE/LU/NL) – 10,60 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 1.7
   },
   "images": [
    {
@@ -137,10 +131,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -184,10 +175,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -231,10 +219,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -278,10 +263,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -325,10 +307,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -367,10 +346,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -419,10 +395,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -466,10 +439,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -513,10 +483,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 13",
-   "poids": 1.7,
-   "france": "7,99 €",
-   "europe": "8,30 € (BE/LU/NL) – 10,60 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 1.7
   },
   "images": [
    {
@@ -560,10 +527,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -607,10 +571,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -654,10 +615,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -706,10 +664,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 13",
-   "poids": 1.7,
-   "france": "7,99 €",
-   "europe": "8,30 € (BE/LU/NL) – 10,60 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 1.7
   },
   "images": [
    {
@@ -753,10 +708,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -800,10 +752,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -852,10 +801,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 13",
-   "poids": 1.7,
-   "france": "7,99 €",
-   "europe": "8,30 € (BE/LU/NL) – 10,60 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 1.7
   },
   "images": [
    {
@@ -904,10 +850,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -951,10 +894,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -998,10 +938,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1045,10 +982,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1092,10 +1026,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1139,10 +1070,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1191,10 +1119,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1238,10 +1163,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1285,10 +1207,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 22",
-   "poids": 3.3,
-   "france": "9,99 €",
-   "europe": "9,99 € (BE/LU/NL) – 13,10 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 3.3
   },
   "images": [
    {
@@ -1347,10 +1266,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 13",
-   "poids": 1.7,
-   "france": "7,99 €",
-   "europe": "8,30 € (BE/LU/NL) – 10,60 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 1.7
   },
   "images": [
    {
@@ -1399,10 +1315,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "30 x 25 x 17",
-   "poids": 4.1,
-   "france": "15,99 €",
-   "europe": "17,40 € (BE/LU/NL) – 19,40 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 4.1
   },
   "images": [
    {
@@ -1456,10 +1369,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1503,10 +1413,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1550,10 +1457,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1597,10 +1501,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1644,10 +1545,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1691,10 +1589,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1738,10 +1633,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 13",
-   "poids": 1.7,
-   "france": "7,99 €",
-   "europe": "8,30 € (BE/LU/NL) – 10,60 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 1.7
   },
   "images": [
    {
@@ -1805,10 +1697,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1852,10 +1741,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1899,10 +1785,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1946,10 +1829,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -1998,10 +1878,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2050,10 +1927,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2097,10 +1971,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2149,10 +2020,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2196,10 +2064,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 13",
-   "poids": 1.7,
-   "france": "7,99 €",
-   "europe": "8,30 € (BE/LU/NL) – 10,60 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 1.7
   },
   "images": [
    {
@@ -2268,10 +2133,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2315,10 +2177,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2362,10 +2221,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2409,10 +2265,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2456,10 +2309,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2503,10 +2353,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2550,10 +2397,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2597,10 +2441,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2644,10 +2485,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2691,10 +2529,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2738,10 +2573,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2785,10 +2617,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2832,10 +2661,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2879,10 +2705,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2926,10 +2749,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -2973,10 +2793,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -3020,10 +2837,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -3072,10 +2886,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 13",
-   "poids": 1.7,
-   "france": "7,99 €",
-   "europe": "8,30 € (BE/LU/NL) – 10,60 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 1.7
   },
   "images": [
    {
@@ -3139,10 +2950,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -3186,10 +2994,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 13",
-   "poids": 1.7,
-   "france": "7,99 €",
-   "europe": "8,30 € (BE/LU/NL) – 10,60 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 1.7
   },
   "images": [
    {
@@ -3248,10 +3053,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 13",
-   "poids": 1.7,
-   "france": "7,99 €",
-   "europe": "8,30 € (BE/LU/NL) – 10,60 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 1.7
   },
   "images": [
    {
@@ -3325,10 +3127,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -3372,10 +3171,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -3419,10 +3215,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -3466,10 +3259,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -3513,10 +3303,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -3560,10 +3347,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -3607,10 +3391,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 13",
-   "poids": 1.7,
-   "france": "7,99 €",
-   "europe": "8,30 € (BE/LU/NL) – 10,60 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 1.7
   },
   "images": [
    {
@@ -3674,10 +3455,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -3721,10 +3499,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -3768,10 +3543,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "40 x 30 x 22",
-   "poids": 10.5,
-   "france": "25,99 €",
-   "europe": "26,00 € (BE/LU/NL) – 28,80 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 10.5
   },
   "images": [
    {
@@ -3920,10 +3692,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -3967,10 +3736,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -4014,10 +3780,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
@@ -4066,10 +3829,7 @@ window.VENTES = [
   },
   "colis": {
    "dimensions": "25 x 18 x 8",
-   "poids": 0.9,
-   "france": "5,99 €",
-   "europe": "6,60 € (BE/LU/NL) – 9,50 € (ES/PT/IT)",
-   "monde": "Non desservi"
+   "poids": 0.9
   },
   "images": [
    {
