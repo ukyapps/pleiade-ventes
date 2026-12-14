@@ -2638,6 +2638,55 @@ window.VENTES = [
   ]
  },
  {
+  "num": 58,
+  "lot": true,
+  "album": false,
+  "nom": "Ramuz",
+  "prenom": "Charles Ferdinand",
+  "titre": "Romans",
+  "tome": "1 à 2",
+  "titreAnnonce": "",
+  "description": "Charles Ferdinand Ramuz, Romans, tomes I et II (série complète en 2 volumes).\nBibliothèque de la Pléiade, Gallimard.\n\nDétail des volumes :\nTome I : ISBN 2070116395, dépôt légal septembre 2005, n° d'édition 91758, n° d'impression 05-2305.\nTome II : ISBN 2070116409, dépôt légal septembre 2005, n° d'édition 91759, n° d'impression 05-2306.\n\nReliure pleine peau, dos doré. Coffrets carton illustrés d'origine, rhodoïds présents.\n\nCes 2 volumes viennent d'une bibliothèque familiale tenue avec soin. D'autres Pléiades sont en vente sur ce compte, l'envoi groupé réduit les frais de port.\n\nExpédition sous 48 h, emballage renforcé. Mondial Relay ou Colissimo au choix. Retours acceptés 14 jours.\n\nÉtat : bon. Intérieur propre, aucune annotation. Les photos montrent l'exemplaire vendu.",
+  "etat": "État : bon. Intérieur propre, aucune annotation. Les photos montrent l'exemplaire vendu.",
+  "isbn": "—",
+  "edition": "—",
+  "impression": "—",
+  "depotLegal": "—",
+  "prix": 130,
+  "marche": {
+   "min": 132,
+   "moy": 132,
+   "max": 132,
+   "offres": 1
+  },
+  "colis": {
+   "dimensions": "25 x 18 x 13",
+   "poids": 1.7
+  },
+  "images": [
+   {
+    "src": "img/58/01.jpg",
+    "thumb": "img/58/01-s.jpg",
+    "type": "couverture"
+   },
+   {
+    "src": "img/58/02.jpg",
+    "thumb": "img/58/02-s.jpg",
+    "type": "dos"
+   },
+   {
+    "src": "img/58/03.jpg",
+    "thumb": "img/58/03-s.jpg",
+    "type": "isbn"
+   },
+   {
+    "src": "img/58/04.jpg",
+    "thumb": "img/58/04-s.jpg",
+    "type": "isbn"
+   }
+  ]
+ },
+ {
   "num": 60,
   "lot": false,
   "album": false,
