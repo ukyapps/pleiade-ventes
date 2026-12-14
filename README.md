@@ -14,6 +14,11 @@ python3 build.py
 
 Le script nécessite `openpyxl` et `Pillow` (`pip3 install openpyxl pillow`). Pour forcer la régénération des photos, supprimez le dossier `img/` avant de lancer le script. Après une mise à jour, augmentez le numéro `?v=` dans `index.html` pour que les navigateurs rechargent les fichiers.
 
+## Marquer une vente comme vendue
+
+- **Sur le site :** sur la fiche d'une vente, activer « Déjà vendu ». Ce choix est enregistré dans le navigateur utilisé (il n'est pas visible par les autres visiteurs, ni sur un autre appareil).
+- **Pour tout le monde :** ajouter une colonne « Vendu » dans l'onglet « les annonces » de l'Excel, y mettre « x » (ou « oui ») sur les lignes vendues, puis relancer `python3 build.py` et publier.
+
 ## Voir le site en local
 
 ```bash

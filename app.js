@@ -6,15 +6,25 @@
   const navCount = document.getElementById('navbar-count');
   const back = document.getElementById('back');
 
-  const state = { q: '', filtre: 'tout', tri: 'auteur', scroll: 0 };
+  const state = { q: '', filtre: 'tout', dispo: 'tout', tri: 'auteur', scroll: 0 };
+  // Ventes marquées « vendu » : enregistrées dans ce navigateur (localStorage),
+  // en plus de la colonne « Vendu » de l'Excel si elle est remplie.
+  const CLE = 'pleiade-vendus';
+  const lireVendus = () => { try { return new Set(JSON.parse(localStorage.getItem(CLE) || '[]')); } catch { return new Set(); } };
+  let vendus = lireVendus();
+  const estVendu = v => v.vendu || vendus.has(v.num);
+  const marquer = (num, oui) => {
+    oui ? vendus.add(num) : vendus.delete(num);
+    try { localStorage.setItem(CLE, JSON.stringify([...vendus])); } catch {}
+  };
   const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fold = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const auteur = v => [v.prenom, v.nom].filter(Boolean).join(' ');
   const titre = v => v.album ? `Album ${v.nom}` : v.titre;
   const tomeLabel = v => v.lot ? `Tomes ${v.tome.replace(' à ', '–')}` : (v.tome ? `Tome ${v.tome}` : '');
-  const etatCourt = v => /très bon/i.test(v.etat) ? 'Très bon état' : 'Bon état';
-  const etatClass = v => /très bon/i.test(v.etat) ? 'tbe' : 'be';
+  const etatCourt = v => v.etat === 'très bon' ? 'Très bon état' : 'Bon état';
+  const etatClass = v => v.etat === 'très bon' ? 'tbe' : 'be';
   const prix = n => (n == null || n === '' ? '—' : euro.format(n));
   const vide = s => !s || s === '—';
 
@@ -25,8 +35,10 @@
       if (state.filtre === 'lots' && !v.lot) return false;
       if (state.filtre === 'albums' && !v.album) return false;
       if (state.filtre === 'volumes' && (v.lot || v.album)) return false;
+      if (state.dispo === 'dispo' && estVendu(v)) return false;
+      if (state.dispo === 'vendu' && !estVendu(v)) return false;
       if (!q) return true;
-      return fold([auteur(v), titre(v), v.titreAnnonce, v.isbn, v.description].join(' ')).includes(q);
+      return fold([auteur(v), titre(v), v.titreAnnonce, v.volumes.map(x => x.isbn).join(' '), v.description].join(' ')).includes(q);
     });
     const by = {
       auteur: (a, b) => fold(a.nom).localeCompare(fold(b.nom)) || fold(a.titre).localeCompare(fold(b.titre)),
@@ -38,9 +50,10 @@
 
   function carte(v) {
     const img = v.images[0];
-    return `<a class="card" href="#/vente/${v.num}">
+    return `<a class="card${estVendu(v) ? ' sold' : ''}" href="#/vente/${v.num}">
       <div class="ph">${img ? `<img src="${img.thumb}" alt="${esc(titre(v))}" loading="lazy" decoding="async">` : ''}
-        ${v.lot ? `<span class="badge">Lot · ${v.tome.split(' à ').map(Number).reduce((a, b) => b - a + 1)} vol.</span>` : ''}</div>
+        ${v.lot ? `<span class="badge">Lot · ${v.volumes.length} vol.</span>` : ''}
+        ${estVendu(v) ? '<span class="badge sold-badge">Vendu</span>' : ''}</div>
       <div class="body">
         <div class="author">${esc(auteur(v))}</div>
         <div class="title">${esc(titre(v))}</div>
@@ -52,9 +65,10 @@
     document.title = 'Pléiade — Ventes';
     navbar.classList.remove('is-detail'); back.hidden = true; navTitle.textContent = 'Pléiade';
     const total = VENTES.length, lots = VENTES.filter(v => v.lot).length, albums = VENTES.filter(v => v.album).length;
+    const nbVendus = VENTES.filter(estVendu).length;
     app.innerHTML = `<div class="wrap">
       <div class="large-title"><h1>Pléiade</h1>
-        <p>${total} ventes · ${total - lots - albums} volumes, ${lots} lots, ${albums} albums de la Bibliothèque de la Pléiade</p></div>
+        <p>${total} ventes · ${total - lots - albums} volumes, ${lots} lots, ${albums} albums de la Bibliothèque de la Pléiade${nbVendus ? ` · ${nbVendus} vendue${nbVendus > 1 ? 's' : ''}` : ''}</p></div>
       <div class="toolbar">
         <label class="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m11 11 3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           <input id="q" type="search" placeholder="Rechercher un auteur, un titre, un ISBN" value="${esc(state.q)}" aria-label="Rechercher"></label>
@@ -62,14 +76,18 @@
           ${[['tout', 'Tout'], ['volumes', 'Volumes'], ['lots', 'Lots'], ['albums', 'Albums']].map(([k, l]) =>
             `<button data-f="${k}" aria-pressed="${state.filtre === k}">${l}</button>`).join('')}
         </div>
+        <select class="sort" id="dispo" aria-label="Disponibilité">
+          <option value="tout">Toutes</option><option value="dispo">Disponibles</option><option value="vendu">Vendues</option>
+        </select>
         <select class="sort" id="tri" aria-label="Trier">
           <option value="auteur">Auteur A–Z</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option>
         </select>
       </div>
       <div class="grid" id="grid"></div>
     </div>
-    <footer class="foot">Expédition sous 48 h en Mondial Relay ou Colissimo · Retours acceptés 14 jours</footer>`;
+    <footer class="foot">Expédition sous 48 h, emballage renforcé, ou remise en main propre Paris 12 métro Picpus</footer>`;
     document.getElementById('tri').value = state.tri;
+    document.getElementById('dispo').value = state.dispo;
     const grid = document.getElementById('grid');
     const majGrille = () => {
       const list = filtrer();
@@ -80,6 +98,7 @@
     const q = document.getElementById('q');
     q.addEventListener('input', () => { state.q = q.value; majGrille(); });
     document.getElementById('tri').addEventListener('change', e => { state.tri = e.target.value; majGrille(); });
+    document.getElementById('dispo').addEventListener('change', e => { state.dispo = e.target.value; majGrille(); });
     app.querySelectorAll('.segmented button').forEach(b => b.addEventListener('click', () => {
       state.filtre = b.dataset.f;
       app.querySelectorAll('.segmented button').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -91,18 +110,15 @@
   // ---------- Détail ----------
   const ligne = (k, v) => vide(v) ? '' : `<div class="row"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`;
 
+  const detailVolume = x => [x.isbn && `ISBN ${x.isbn}`, x.depotLegal && `dépôt légal ${x.depotLegal}`,
+    x.edition && `n° d’édition ${x.edition}`, x.impression && `n° d’impression ${x.impression}`].filter(Boolean).join(' · ');
+
   function volumesDuLot(v) {
-    const m = v.description.match(/Détail des volumes :\n([\s\S]*?)(\n\n|$)/);
-    return m ? m[1].split('\n').map(l => {
-      const [t, ...rest] = l.split(' : ');
-      return `<div class="row sub"><span class="k">${esc(t)}</span><span class="v">${esc(rest.join(' : ').replace(/\.$/, ''))}</span></div>`;
-    }).join('') : '';
+    return v.volumes.map(x => `<div class="row sub"><span class="k">Tome ${esc(x.tome)}</span><span class="v">${esc(detailVolume(x) || '—')}</span></div>`).join('');
   }
 
   function descriptionHtml(v) {
-    return v.description.split('\n\n')
-      .filter(p => !p.startsWith('Détail des volumes'))
-      .map(p => `<p class="${p.startsWith("Collector's") ? 'en' : ''}">${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
+    return v.description.split('\n\n').map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   }
 
   function renderDetail(num) {
@@ -136,19 +152,24 @@
           <span class="price">${prix(v.prix)}</span>
           <span class="badge ${etatClass(v)}">${etatCourt(v)}</span>
           ${v.lot ? '<span class="badge lot">Lot complet</span>' : ''}
+          ${estVendu(v) ? '<span class="badge sold-badge">Vendu</span>' : ''}
         </div>
+
+        <div class="list sold-toggle"><label class="row">
+          <span class="k">Déjà vendu</span>
+          <input type="checkbox" class="switch" id="vendu" ${estVendu(v) ? 'checked' : ''} ${v.vendu ? 'disabled' : ''}>
+        </label></div>
+        ${v.vendu ? '<p class="foot sold-note">Marqué comme vendu dans l’Excel.</p>' : ''}
 
         ${v.lot ? `<section class="section"><h2>Volumes</h2><div class="list">${volumesDuLot(v)}</div></section>` : `
         <section class="section"><h2>Édition</h2><div class="list">
-          ${ligne('ISBN', v.isbn)}${ligne('Dépôt légal', v.depotLegal)}${ligne('N° d’édition', v.edition)}${ligne('N° d’impression', String(v.impression).replace(/\*|\s*\(\?\)/g, ''))}
+          ${ligne('ISBN', v.volumes[0]?.isbn)}${ligne('Dépôt légal', v.volumes[0]?.depotLegal)}${ligne('N° d’édition', v.volumes[0]?.edition)}${ligne('N° d’impression', v.volumes[0]?.impression)}
         </div></section>`}
-
-        <section class="section"><h2>État</h2><div class="prose"><p>${esc(v.etat.replace(/^État : (.)/, (m, c) => c.toUpperCase()))}</p></div></section>
 
         <section class="section"><h2>Livraison</h2><div class="list">
           ${ligne('Dimensions du colis', v.colis.dimensions && `${v.colis.dimensions} cm`)}
           ${ligne('Poids', v.colis.poids && `${String(v.colis.poids).replace('.', ',')} kg`)}
-        </div><p class="foot">Expédition sous 48 h, emballage renforcé. Envoi groupé possible pour plusieurs volumes.</p></section>
+        </div><p class="foot">Expédition sous 48 h, emballage renforcé, ou remise en main propre Paris 12 métro Picpus.</p></section>
 
         <section class="section"><h2>Description</h2><div class="prose">${descriptionHtml(v)}</div></section>
 
@@ -167,6 +188,7 @@
       thumbs.forEach((t, j) => t.setAttribute('aria-current', j === k));
     };
     thumbs.forEach(t => t.addEventListener('click', () => show(+t.dataset.k)));
+    document.getElementById('vendu').addEventListener('change', e => { marquer(v.num, e.target.checked); renderDetail(num); });
     const stage = document.getElementById('stage');
     stage.addEventListener('click', () => openLightbox(v.images, cur));
     stage.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(v.images, cur); } });
