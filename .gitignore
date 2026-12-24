@@ -1,0 +1,5 @@
+__pycache__/
+.DS_Store
+# Versions en clair : jamais publiées
+data.js
+img/
