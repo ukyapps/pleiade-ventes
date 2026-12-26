@@ -29,8 +29,9 @@ window.demarrerSite = () => {
   }), { rootMargin: '400px' });
   const hydrater = () => app.querySelectorAll('img[data-enc]:not([src])').forEach(el => obs.observe(el));
 
-  // ---------- Modifications enregistrées dans ce navigateur ----------
-  // { num: { prix, statut, prixVente } } : elles remplacent les valeurs de l'Excel (data.js).
+  // ---------- Modifications (prix, statuts) ----------
+  // { num: { prix, statut, prixVente } } : elles remplacent les valeurs de l'Excel.
+  // Copie locale dans le navigateur, et copie en ligne chiffrée dans le dépôt GitHub (modifs.enc.json).
   const CLE = 'pleiade-gestion', CLE_MODE = 'pleiade-mode-gestion';
   const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
   const ecrire = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
@@ -46,6 +47,94 @@ window.demarrerSite = () => {
     if (valeur === undefined) delete m[champ]; else m[champ] = valeur;
     if (Object.keys(m).length) modifs[num] = m; else delete modifs[num];
     ecrire(CLE, modifs);
+    planifierEnvoi([num]);
+  }
+
+  // ---------- Enregistrement en ligne ----------
+  const DEPOT = 'ukyapps/pleiade-ventes', FICHIER = 'modifs.enc.json';
+  const API = `https://api.github.com/repos/${DEPOT}/contents/${FICHIER}`;
+  const CLE_JETON = 'pleiade-jeton-github', CLE_ATTENTE = 'pleiade-en-attente';
+  let jeton = lire(CLE_JETON, null);
+  let enAttente = new Set(lire(CLE_ATTENTE, []));   // numéros modifiés pas encore envoyés
+  let sync = { etat: jeton ? 'ok' : 'local', message: '' };
+  let minuteur = null;
+  const entetes = () => ({ Accept: 'application/vnd.github+json', ...(jeton ? { Authorization: `Bearer ${jeton}` } : {}) });
+  const decoder64 = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
+  const encoder64 = t => btoa(String.fromCharCode(...new TextEncoder().encode(t)));
+
+  async function lireEnLigne() {
+    const r = await fetch(`${API}?ref=main&t=${Date.now()}`, { headers: entetes(), cache: 'no-store' });
+    if (r.status === 404) return { modifs: {}, sha: undefined };
+    if (!r.ok) throw new Error(`lecture ${r.status}`);
+    const j = await r.json();
+    const contenu = JSON.parse(decoder64(j.content));
+    return { modifs: await window.dechiffrerJSON(contenu.donnees), sha: j.sha };
+  }
+
+  function fusionner(distant) {
+    // Les modifications pas encore envoyées l'emportent sur la version en ligne.
+    const m = { ...distant };
+    enAttente.forEach(n => { if (modifs[n]) m[n] = modifs[n]; else delete m[n]; });
+    return m;
+  }
+
+  function planifierEnvoi(nums) {
+    nums.forEach(n => enAttente.add(+n));
+    ecrire(CLE_ATTENTE, [...enAttente]);
+    if (!jeton) return majIndicateur();
+    clearTimeout(minuteur);
+    sync = { etat: 'attente', message: '' }; majIndicateur();
+    minuteur = setTimeout(envoyer, 1200);
+  }
+
+  async function envoyer(essai = 0) {
+    if (!jeton || !enAttente.size) return;
+    sync = { etat: 'envoi', message: '' }; majIndicateur();
+    try {
+      const { modifs: distant, sha } = await lireEnLigne();
+      const envoyes = [...enAttente];
+      const fusion = fusionner(distant);
+      const corps = JSON.stringify({ v: 1, donnees: await window.chiffrerJSON(fusion) });
+      const r = await fetch(API, {
+        method: 'PUT', headers: { ...entetes(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: 'Mise à jour du suivi des ventes', content: encoder64(corps), sha, branch: 'main' }),
+      });
+      if (r.status === 409 && essai < 2) return envoyer(essai + 1);   // modifié ailleurs entre-temps : on recommence
+      if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'jeton refusé' : `envoi ${r.status}`);
+      envoyes.forEach(n => enAttente.delete(n));
+      ecrire(CLE_ATTENTE, [...enAttente]);
+      modifs = fusionner(fusion); ecrire(CLE, modifs);
+      sync = { etat: 'ok', message: '' };
+      if (enAttente.size) planifierEnvoi([]);
+    } catch (e) {
+      sync = { etat: 'erreur', message: e.message || String(e) };
+    }
+    majIndicateur();
+  }
+
+  async function chargerEnLigne() {
+    try {
+      const { modifs: distant } = await lireEnLigne();
+      modifs = fusionner(distant); ecrire(CLE, modifs);
+      if (jeton && enAttente.size) envoyer();
+      route(true);
+    } catch { /* hors ligne : on garde la copie locale */ }
+  }
+
+  const indicateur = document.createElement('span');
+  indicateur.className = 'sync';
+  function majIndicateur() {
+    const t = {
+      local: enAttente.size ? 'Enregistré sur cet appareil seulement' : '',
+      attente: 'Modification en attente…', envoi: 'Enregistrement en ligne…',
+      ok: 'Enregistré en ligne', erreur: 'Échec de l’enregistrement en ligne',
+    }[sync.etat];
+    indicateur.textContent = t;
+    indicateur.dataset.etat = sync.etat;
+    indicateur.hidden = !t || !(gestion || location.hash.startsWith('#/tableau'));
+    const zone = document.getElementById('zone-sync');
+    if (zone) zone.innerHTML = blocSync();
+    lierSync();
   }
   const badgeStatut = v => statut(v) === 'en-cours' ? '' :
     `<span class="badge st-${statut(v)}">${LIBELLES[statut(v)]}${statut(v) === 'vendu' && prixVente(v) != null ? ` · ${prixFmt(prixVente(v))}` : ''}</span>`;
@@ -243,7 +332,7 @@ window.demarrerSite = () => {
       document.getElementById('g-vente')?.addEventListener('change', e => {
         const n = lireNombre(e.target); changer(num, 'prixVente', n === v.prixVente ? undefined : n); garder();
       });
-      document.getElementById('g-reset')?.addEventListener('click', e => { e.preventDefault(); delete modifs[num]; ecrire(CLE, modifs); garder(); });
+      document.getElementById('g-reset')?.addEventListener('click', e => { e.preventDefault(); delete modifs[num]; ecrire(CLE, modifs); planifierEnvoi([num]); garder(); });
     }
   }
 
@@ -294,13 +383,10 @@ window.demarrerSite = () => {
         <label class="row"><span class="k">Mode gestion<span class="hint">Affiche le prix modifiable et le statut sur chaque fiche</span></span>
           <input type="checkbox" class="switch" id="mode" ${gestion ? 'checked' : ''}></label>
         <button class="row link btn" id="export-csv"><span class="k">Exporter le suivi pour Excel (CSV)</span><span class="v">›</span></button>
-        <button class="row link btn" id="export-json"><span class="k">Sauvegarder mes modifications</span><span class="v">›</span></button>
-        <label class="row link btn"><span class="k">Restaurer une sauvegarde</span><span class="v">›</span>
-          <input type="file" accept="application/json,.json" id="import-json" hidden></label>
         <button class="row link btn" id="verrouiller"><span class="k">Verrouiller le site sur cet appareil</span><span class="v">›</span></button>
-        ${nbModifs ? `<button class="row link btn danger" id="reset-all"><span class="k">Effacer mes ${pl(nbModifs, 'modification')} (revenir à l’Excel)</span></button>` : ''}
-      </div>
-      <p class="foot">Les prix et statuts modifiés sur le site sont enregistrés dans ce navigateur uniquement. Pour les retrouver sur un autre appareil, sauvegardez-les puis restaurez la sauvegarde, ou reportez-les dans l’Excel.</p></section>
+        ${nbModifs ? `<button class="row link btn danger" id="reset-all"><span class="k">Effacer les ${pl(nbModifs, 'modification')} (revenir à l’Excel)</span></button>` : ''}
+      </div></section>
+      <div id="zone-sync">${blocSync()}</div>
     </div>`;
 
     document.getElementById('mode').addEventListener('change', e => { gestion = e.target.checked; ecrire(CLE_MODE, gestion); });
@@ -317,17 +403,59 @@ window.demarrerSite = () => {
         .concat(VENTES.map(v => [v.num, auteur(v), titre(v), v.tome, nb(prix(v)), LIBELLES[statut(v)], statut(v) === 'vendu' ? nb(prixVente(v)) : '']));
       telecharger('suivi-pleiade.csv', 'text/csv;charset=utf-8', '﻿' + rows.map(r => r.map(cell).join(';')).join('\n'));
     });
-    document.getElementById('export-json').addEventListener('click', () =>
-      telecharger('pleiade-modifications.json', 'application/json', JSON.stringify(modifs, null, 1)));
-    document.getElementById('import-json').addEventListener('change', async e => {
-      const f = e.target.files[0]; if (!f) return;
-      try { const d = JSON.parse(await f.text()); if (typeof d !== 'object' || !d || Array.isArray(d)) throw 0; modifs = d; ecrire(CLE, modifs); renderTableau(); }
-      catch { alert('Ce fichier n’est pas une sauvegarde valide.'); }
-    });
     document.getElementById('reset-all')?.addEventListener('click', () => {
-      if (confirm('Effacer toutes les modifications faites sur ce navigateur ?')) { modifs = {}; ecrire(CLE, modifs); renderTableau(); }
+      if (confirm('Effacer toutes les modifications de prix et de statut, et revenir aux valeurs de l’Excel ?')) {
+        const nums = Object.keys(modifs); modifs = {}; ecrire(CLE, modifs); planifierEnvoi(nums); renderTableau();
+      }
     });
+    lierSync();
     window.scrollTo(0, 0);
+  }
+
+  function blocSync() {
+    if (jeton) {
+      const etat = { ok: 'À jour', attente: 'Modification en attente…', envoi: 'Enregistrement…', erreur: `Échec : ${esc(sync.message)}` }[sync.etat] || 'À jour';
+      return `<section class="section"><h2>Enregistrement en ligne</h2><div class="list">
+        <div class="row"><span class="k">Activé sur cet appareil</span><span class="v sync-etat" data-etat="${sync.etat}">${etat}</span></div>
+        ${sync.etat === 'erreur' ? '<button class="row link btn" id="sync-reessayer"><span class="k">Réessayer</span><span class="v">›</span></button>' : ''}
+        <button class="row link btn danger" id="sync-off"><span class="k">Désactiver sur cet appareil</span></button>
+      </div><p class="foot">Chaque changement de prix ou de statut est enregistré automatiquement en ligne (chiffré) et apparaît sur tous les appareils qui ouvrent le site.</p></section>`;
+    }
+    return `<section class="section"><h2>Enregistrement en ligne</h2><div class="list">
+        <div class="row sub"><span class="k">Pas encore activé sur cet appareil</span>
+          <span class="v">Pour que vos changements soient enregistrés en ligne et visibles partout, reliez le site à votre compte GitHub une seule fois par appareil :</span></div>
+        <div class="row sub"><span class="v etapes">
+          1. Ouvrez <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Nouveau jeton</a> (connectée au compte <b>ukyapps</b>).<br>
+          2. Nom : « site pleiade » ; Expiration : 1 an ; Repository access : <b>Only select repositories</b> → <b>pleiade-ventes</b>.<br>
+          3. Permissions → Repository permissions → <b>Contents : Read and write</b>.<br>
+          4. Cliquez sur « Generate token », copiez le jeton et collez-le ici.</span></div>
+        <div class="row"><input type="password" id="sync-jeton" class="jeton" placeholder="Coller le jeton (github_pat_…)" autocomplete="off" aria-label="Jeton GitHub">
+          <button class="btn-bleu" id="sync-on">Activer</button></div>
+        ${sync.message ? `<div class="row"><span class="k err">${esc(sync.message)}</span></div>` : ''}
+      </div><p class="foot">Le jeton reste sur cet appareil et ne permet de modifier que le dépôt pleiade-ventes.${enAttente.size ? ` ${enAttente.size} modification${enAttente.size > 1 ? 's' : ''} faite${enAttente.size > 1 ? 's' : ''} ici seront envoyées dès l’activation.` : ''}</p></section>`;
+  }
+
+  function lierSync() {
+    document.getElementById('sync-off')?.addEventListener('click', () => {
+      jeton = null; try { localStorage.removeItem(CLE_JETON); } catch {}
+      sync = { etat: 'local', message: '' }; majIndicateur();
+    });
+    document.getElementById('sync-reessayer')?.addEventListener('click', () => envoyer());
+    document.getElementById('sync-on')?.addEventListener('click', async () => {
+      const val = document.getElementById('sync-jeton').value.trim();
+      if (!val) return;
+      try {
+        const r = await fetch(`https://api.github.com/repos/${DEPOT}`, { headers: { Authorization: `Bearer ${val}`, Accept: 'application/vnd.github+json' } });
+        const j = r.ok ? await r.json() : null;
+        if (!j || !j.permissions?.push) throw new Error(r.ok ? 'ce jeton ne peut pas modifier le dépôt pleiade-ventes' : 'jeton refusé par GitHub');
+        jeton = val; ecrire(CLE_JETON, jeton);
+        sync = { etat: 'ok', message: '' };
+        planifierEnvoi(Object.keys(modifs));   // envoie aussi ce qui a été modifié sur cet appareil avant l'activation
+      } catch (e) {
+        sync = { etat: 'local', message: `Activation impossible : ${e.message}` };
+      }
+      majIndicateur();
+    });
   }
 
   // ---------- Visionneuse ----------
@@ -353,18 +481,23 @@ window.demarrerSite = () => {
   });
 
   // ---------- Navigation ----------
-  function route() {
+  function route(conserver) {
+    const y = window.scrollY;
     closeLightbox();
     const m = location.hash.match(/^#\/vente\/(\d+)/);
     if (m) renderDetail(+m[1]);
     else if (location.hash.startsWith('#/tableau')) renderTableau();
     else renderListe();
+    if (conserver === true) window.scrollTo(0, y);
     app.focus({ preventScroll: true });
+    majIndicateur();
   }
-  window.addEventListener('hashchange', route);
+  window.addEventListener('hashchange', () => route());
   window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 40);
     if (location.hash === '' || location.hash === '#/') state.scroll = window.scrollY;
   }, { passive: true });
+  document.querySelector('.navbar-inner').appendChild(indicateur);
   route();
+  chargerEnLigne();
 };

@@ -18,7 +18,7 @@
     const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(mdp), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey(
       { name: 'PBKDF2', salt: b64(meta.sel), iterations: meta.iterations, hash: 'SHA-256' },
-      base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+      base, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
   }
 
   async function ouvrir(k) {
@@ -46,6 +46,15 @@
     return cache.get(path);
   };
 
+  // Utilisés par app.js pour la copie en ligne des modifications (même clé que les données).
+  window.chiffrerJSON = async obj => {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, cle, new TextEncoder().encode(JSON.stringify(obj)));
+    const tout = new Uint8Array(12 + ct.byteLength); tout.set(iv); tout.set(new Uint8Array(ct), 12);
+    return enB64(tout);
+  };
+  window.dechiffrerJSON = async texte => JSON.parse(new TextDecoder().decode(await dechiffrer(cle, b64(texte))));
+
   window.verrouiller = () => {
     try { localStorage.removeItem(CLE); sessionStorage.removeItem(CLE); } catch {}
     location.reload();
@@ -64,7 +73,7 @@
   try { stockee = localStorage.getItem(CLE) || sessionStorage.getItem(CLE); } catch {}
   if (stockee) {
     try {
-      await ouvrir(await crypto.subtle.importKey('raw', b64(stockee), 'AES-GCM', true, ['decrypt']));
+      await ouvrir(await crypto.subtle.importKey('raw', b64(stockee), 'AES-GCM', true, ['encrypt', 'decrypt']));
       return demarrer();
     } catch {
       try { localStorage.removeItem(CLE); sessionStorage.removeItem(CLE); } catch {}

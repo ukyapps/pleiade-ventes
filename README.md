@@ -25,8 +25,9 @@ Les scripts nécessitent `openpyxl`, `Pillow` et `cryptography` (`pip3 install o
 
 - **Onglet « Tableau de bord » :** total vendu, nombre de ventes restantes, total estimé restant, réservations, liste des ventes réalisées.
 - **Mode gestion :** à activer dans le tableau de bord. Chaque fiche affiche alors le prix modifiable et le statut (Vente en cours, Réservé, Vendu à X €).
-- Ces modifications sont enregistrées dans le navigateur utilisé. « Sauvegarder mes modifications » / « Restaurer une sauvegarde » permettent de les transférer sur un autre appareil ; « Exporter le suivi pour Excel » produit un CSV à reporter dans l'Excel.
-- Pour que tout le monde voie les nouveaux prix et statuts, les reporter dans l'Excel, relancer `python3 build.py` et publier.
+- **Enregistrement en ligne :** dans le tableau de bord, « Enregistrement en ligne » relie le site au dépôt GitHub avec un jeton (une fois par appareil). Chaque modification est alors enregistrée automatiquement, chiffrée, dans `modifs.enc.json`, et visible sur tous les appareils.
+- Sans jeton, les modifications restent sur l'appareil et sont envoyées dès l'activation.
+- « Exporter le suivi pour Excel » produit un CSV pour reporter les prix et statuts dans l'Excel.
 
 ## Voir le site en local
 

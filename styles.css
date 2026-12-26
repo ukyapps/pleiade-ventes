@@ -301,3 +301,18 @@ body.verrouille .navbar, body.verrouille main { display: none; }
 .verrou-carte button:disabled { opacity: .6; cursor: default; }
 .verrou-erreur { color: var(--red) !important; min-height: 20px; }
 img[data-enc]:not([src]) { visibility: hidden; }
+
+/* Enregistrement en ligne */
+.sync { grid-column: 3; grid-row: 1; justify-self: end; font-size: 12px; color: var(--label-2); white-space: nowrap; margin-right: 0; }
+.navbar-inner:has(.sync:not([hidden])) .navbar-count { display: none; }
+.sync[data-etat="ok"]::before { content: "✓ "; color: var(--green); }
+.sync[data-etat="erreur"] { color: var(--red); }
+.sync-etat[data-etat="ok"] { color: var(--green); }
+.sync-etat[data-etat="erreur"] { color: var(--red); }
+.etapes { text-align: left; line-height: 1.6; }
+.jeton {
+  flex: 1; min-width: 0; height: 36px; border: 0; border-radius: 8px; background: var(--fill); color: var(--label);
+  font: 15px var(--font); padding: 0 10px; outline: none;
+}
+.btn-bleu { height: 36px; border: 0; border-radius: 8px; background: var(--tint); color: #fff; font: 600 15px var(--font); padding: 0 16px; cursor: pointer; }
+.err { color: var(--red) !important; font-size: 15px; }
