@@ -363,8 +363,8 @@ window.demarrerSite = () => {
           <span class="t-sub">ventes · ${pl(vol(restantes), 'volume')}</span></div>
         <div class="tile"><span class="t-label">Total estimé restant</span><span class="t-value">${prixFmt(totalRestant)}</span>
           <span class="t-sub">aux prix demandés, réservées comprises</span></div>
-        <div class="tile"><span class="t-label">Réservé</span><span class="t-value orange">${reservees.length}</span>
-          <span class="t-sub">${prixFmt(totalReserve)}</span></div>
+        <div class="tile"><span class="t-label">Total réservé</span><span class="t-value orange">${prixFmt(totalReserve)}</span>
+          <span class="t-sub">${pl(reservees.length, 'vente')} réservée${reservees.length > 1 ? 's' : ''} · ${pl(vol(reservees), 'volume')}</span></div>
       </div>
       <div class="progress-card">
         <div class="progress-head"><span>Avancement</span><span>${part} % encaissé</span></div>
